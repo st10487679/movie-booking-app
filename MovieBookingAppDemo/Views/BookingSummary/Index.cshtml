@@ -1,0 +1,50 @@
+﻿@model List<MovieBookingAppDemo.Models.BookingSummary>
+
+<!--SEARCH BAR-->
+<form method="get">
+    <h5>Search by booking ID or Event Name</h5>
+    <div class="input-group">
+        <input type="text" 
+            name="seach" 
+            placeholder="Enter booking ID or event name" 
+            class="form-control" />
+                    <!-- SEACH MUST PARAMETER IN THE CONTROLLER-->
+
+    <button type="submit" class="btn btn-success">Search</button>
+
+    </div>
+    </form>
+
+
+    <hr />
+    
+    <table class="table table-striped table-bordered table-hover">
+
+        <thread class=" table-success">
+            <tr>
+                <th>Booking ID</th>
+            <th>Movie Name</th>
+            <th>Genre</th>
+            <th>Cinema</th>
+            <th>Location</th>
+            <th>Date</th>
+
+            </tr>
+        </thread>
+    
+
+    <tbody>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.BookingId</td>
+            <td>@item.MovieTitle</td>
+            <td>@item.MovieGenre</td>
+            <td>@item.CinemaName</td>
+            <td>@item.CinemaLocation</td>
+            <td>@item.BookingDate</td>
+        </tr>
+    }
+    </tbody>
+    
+</table>
